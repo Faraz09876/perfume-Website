@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Fragrance Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <style>
+        body{
+    font-style: italic;
+    font-family: 'Poppins', sans-serif;
+}
+  .navbar-custom {
+      background-color: #141414;
+    }
+    .navbar-brand {
+      color: #f0c14b; 
+      font-weight: bold;
+      font-size: 1.6rem;
+    }
+    .navbar-brand:hover {
+      color: #ffd700;
+    }
+    .navbar-nav .nav-link {
+      color: #ffffff;
+      margin: 0 10px;
+    }
+    .navbar-nav .nav-link:hover,
+    .dropdown-item:hover {
+      color: #f0c14b;
+    }
+    .nav-link{
+        position: relative;
+        color: #ffd700;
+        text-decoration: none;
+    }
+
+    .nav-link::before{
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+            background-color: var(--primary-btn-color);
+        transition: 0.3S;
+    }
+    .nav-link:hover::before{
+        width: 100%;
+        left: 0;
+    }
+ .underline {
+    position: relative;
+            color: var(--primary-btn-color);
+    text-decoration: none;
+}
+
+.underline::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 4px;
+            background-color: var(--primary-btn-color);
+    transition: width 0.3s ease;
+}
+
+.underline:hover::before {
+    width: 16%; /* or whatever width you want */
+}
+
+    .dropdown-menu {
+      background-color: #1f1f1f;
+    }
+    .dropdown-item {
+      color: #fff;
+    }
+    .dropdown-item:hover {
+      background-color: #2c2c2c;
+    }
+    #selected-count {
+      color: white;
+      background-color: #f0c14b;
+      padding: 06px 14px;
+      transition: 0.3s ease;
+      border-radius: 05px;
+    }
+    #selected-count:hover{
+      background-color: #f0c14b;
+      border-color: #f0c14b;  
+    }
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background-color: #141414;
+        padding: 10px;
+      }
+      .cart-btn {
+        margin-top: 10px;
+      }
+    }
+    .carousel-item {
+            height: 100vh; 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+        .carousel-caption {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            z-index: 2;
+            text-align: center;
+        }
+        .carousel-caption h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        #section-title1{
+            text-align: center;
+        }
+        #section-title2{
+            text-align: center;
+        }
+        #section-title3{
+            text-align: center;
+        }
+        #down{
+            color: #f0c14b;
+            font-size: 60px;
+            text-align: center;
+            margin-top: -60px;
+        }
+        .btn-read-more {
+            background-color: #d4af37; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+        .btn-read-more:hover {
+            background-color: #b5942a; 
+        }
+        .btn-main {
+        background-color: #f0c14b;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+    .btn-main:hover {
+        background-color: #ddb347;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    }
+    .section-title {
+        text-align: center;
+        margin: 60px 0 40px;
+        color: var(--light-text);
+        position: relative;
+    }
+    .section-title:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 3px;
+        background-color: var(--text-color);
+        margin: 15px auto 0;
+    } 
+    .product-card {
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .product-img {
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--primary-color);
+    }
+    .product-img img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+    .product-body {
+        padding: 20px;
+    }
+    .product-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--light-text);
+    }
+    .product-brand {
+        font-size: 0.9rem;
+        color: var(--text-color);
+        margin-bottom: 15px;
+    }
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--light-text);
+    }
+    .footer {
+        background-color: #000;
+        color: #fff;
+        padding: 60px 0 0;
+        margin-top: 65px;
+        height: 400px;
+    }
+    .footer-title {
+        color:#f0c14b;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    .footer-links {
+        list-style: none;
+        padding: 0;
+    }
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    .footer-links a {
+        color: var(--light-text);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    .footer-links a:hover {
+        color:#ffd700;
+        padding-left: 5px;
+    }
+    .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+    .social-icons a {
+        color: var(--light-text);
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+    .social-icons a:hover {
+        color: var(--text-color);
+        transform: translateY(-3px);
+    }
+    .copyright {
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: var(--light-text);
+    }
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+        }
+    }
+     body {
+      background-color: #f5f5f5;
+    }
+    .nav-icons-fa{
+      background-color: non;
+      border-radius: 5px;
+    }
+    .contact-left {
+      background-color: #1c1c1c;
+      color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+    }
+    .contact-left h2 {
+      color: #f0c14b;
+      margin-bottom: 20px;
+    }
+    .form-control:focus {
+      border-color: #f0c14b;
+      box-shadow: 0 0 0 0.2rem rgba(240, 193, 75, 0.25);
+    }
+    .btn-custom {
+      background-color: #f0c14b;
+      color: black;
+      border: none;
+    }
+    .btn-custom:hover {
+      background-color: #e0b847;
+    }
+    .sidebar-right {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .sidebar-right h4 {
+      color: #1c1c1c;
+      font-weight: bold;
+    }
+    .sidebar-right p {
+      font-size: 15px;
+      color: #555;
+    }
+    @media (max-width: 767.98px) {
+      .contact-left, .sidebar-right {
+        margin-bottom: 20px;
+      }
+    }
+    :root {
+            --gold: #ffd700;
+            --white: #ffffff;
+            --black: #333333;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .product-brand {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .product-description {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .product-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .add-to-cart {
+            background-color: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart:hover {
+            background-color: #e6c300;
+        }
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+      /* products css */
+         :root {
+            --primary-btn-color: #f0c14b;
+            --primary-btn-hover: #ddb347;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .brand-section {
+            margin-bottom: 60px;
+            padding: 20px 0;
+        }
+        .section-heading {
+            text-align: center;
+            margin: 50px 0 40px;
+            font-weight: 600;
+            color: #333;
+            position: relative;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+      
+        .perfume-card {
+            margin-bottom: 30px;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .perfume-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .card-img-container {
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .perfume-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+        .price {
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .btn-perfume {
+            background-color: var(--primary-btn-color);
+            border: none;
+            color: #111;
+            font-weight: 500;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .btn-perfume:hover {
+            background-color: var(--primary-btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 767.98px) {
+            .section-heading {
+                margin: 30px 0 25px;
+                font-size: 1.5rem;
+            }
+            
+            .card-img-container {
+                height: 220px;
+            }
+        }
+    /* brands css */
+    :root {
+            --button-color: #f0c14b;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .brand-section {
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        .brand-heading {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+        .perfume-card {
+            margin-bottom: 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .perfume-card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .btn-perfume {
+            background-color: var(--button-color);
+            border: none;
+            color: #111;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        .btn-perfume:hover {
+            background-color: #ddb347;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        @media (max-width: 768px) {
+            .brand-heading {
+                font-size: 2rem;
+            }
+            .card-img-top {
+                height: 200px;
+            }
+        }
+        @media (max-width: 576px) {
+            .brand-heading {
+                font-size: 1.75rem;
+            }
+            .card-img-top {
+                height: 180px;
+            }
+        }
+        /* video cards */
+        .video-card-container {
+            padding: 60px 0;
+        }
+        .video-card {
+            border: none;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            padding-top: 100%; 
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 15px;
+            background: #000;
+        }
+        .video-card:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        .video-card video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        .video-card:hover video {
+            transform: scale(1.03);
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(0.5deg);
+            }
+        }
+        .video-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        .video-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .video-card:nth-child(2) {
+            animation-delay: 1s;
+        }
+        .video-card:nth-child(3) {
+            animation-delay: 2s;
+        }
+        .video-card:nth-child(4) {
+            animation-delay: 3s;
+        }
+
+        /* MODAL */
+
+          .modal-img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        .modal-body p {
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .download-btn {
+            background-color: #007bff;
+            color: white;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">[YOUR WEBSITE]</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Products</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Brands</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="brands.html#brand-section1">Dior</a></li>
+              <li><a class="dropdown-item" href="brands.html#brand-section2">Gucci</a></li>
+              <li><a class="dropdown-item" href="brands.html#brand-section3">Tom Ford</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="categories.html#section-title1">Male</a></li>
+              <li><a class="dropdown-item" href="categories.html#section-title2">Female</a></li>
+              <li><a class="dropdown-item" href="categories.html#section-title3">Unisex</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="PRICE LIST[1] 2.docx" download>Download Price List</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-icons-fa">
+        <button type="button" class="btn" id="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+          <span class="material-symbols-outlined"></span>
+          <span id="selected-count">Cart</span>
+        </button>          
+      </div>
+    </div>
+</nav>
+    <div class="modal fade" id="deliveryModal" tabindex="-1" aria-labelledby="deliveryModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="deliveryModalLabel">Enter Your Details</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="deliveryFormContainer">
+                        <form id="deliveryForm" class="needs-validation" novalidate>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Name</label>
+                                <input type="text" class="form-control" id="name" required pattern="[A-Za-z\s]+">
+                                <div class="invalid-feedback">Please enter a valid name (letters only).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                                <div class="invalid-feedback">Please enter a valid email address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="whatsapp" class="form-label">WhatsApp Number</label>
+                                <input type="tel" class="form-control" id="whatsapp" required pattern="[0-9]{10,12}">
+                                <div class="invalid-feedback">Please enter a valid WhatsApp number (10-12 digits).</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="address" class="form-label">Address</label>
+                                <textarea class="form-control" id="address" rows="3" required></textarea>
+                                <div class="invalid-feedback">Please provide a valid address.</div>
+                            </div>
+                            <div class="mb-3">
+                                <label for="payment" class="form-label">Payment Method</label>
+                                <input type="text" class="form-control" id="payment" value="Cash on Delivery" readonly>
+                            </div>
+                            <button type="submit" class="btn btn-success">Submit</button>
+                        </form>
+                    </div>
+                    <div id="thankYouMessage" style="display: none;">
+                        <p>Thank you for your purchase!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+        <div class="offcanvas-header">
+            <h5 id="cartOffcanvasLabel">Your Cart</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+        </div>
+        <div class="offcanvas-body">
+            <div id="cart-items"></div>
+            <div class="cart-total mt-4">
+                <h5>Total: <span id="cart-total">$0.00</span></h5>
+            </div>
+            <button class="btn btn-primary mt-3" id="checkout-btn" data-bs-toggle="modal" data-bs-target="#deliveryModal">Checkout</button>
+        </div>
+    </div>
+
+    <header class="container py-5 text-center bg-light rounded-3 mb-5">
+        <h1 class="display-4 fw-bold">Premium Fragrance Collection</h1>
+        <p class="lead text-muted">Discover the perfect scent for every occasion</p>
+    </header>
+    <section id="section-title1">
+    <div class="container my-5">
+        <h2 class="section-heading underline">Male Fragrance</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d4cdfb3-2a14-4b73-a864-d4583eacf9e0.png" alt="Noir Intense men's cologne" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Noir Intense</h3>
+                        <p class="product-brand">Luxury Scents</p>
+                        <p class="product-description">A bold fragrance with notes of bergamot, black pepper, and agarwood. Perfect for evening wear.</p>
+                        <p class="product-price">$89.99</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#noirIntenseModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd7e8b23-2bf7-49f3-b979-e7aabe8dbe93.png" alt="Aqua Marine men's perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Aqua Marine</h3>
+                        <p class="product-brand">Oceanic Fragrances</p>
+                        <p class="product-description">Fresh aquatic scent with marine notes, citrus, and driftwood perfect for daytime wear.</p>
+                        <p class="product-price">$75.50</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#aquaMarineModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1395aaa-ae73-493b-bb1d-020f11538f67.png" alt="Cedarwood Reserve premium men's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Cedarwood Reserve</h3>
+                        <p class="product-brand">Timber & Co.</p>
+                        <p class="product-description">Warm woody fragrance featuring cedar, sandalwood, and a hint of nutmeg for sophistication.</p>
+                        <p class="product-price">$95.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#cedarwoodReserveModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png" alt="Urban Myth men's eau de parfum" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Urban Myth</h3>
+                        <p class="product-brand">Metro Scents</p>
+                        <p class="product-description">Urban Myth contemporary fragrance blending leather, tobacco, and citrus for the modern man.</p>
+                        <p class="product-price">$82.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#urbanMythModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b39afadc-bb57-4a65-9ef8-068de8f5de24.png" alt="Golden flask of Sultan's Gold luxury men's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Sultan's Gold</h3>
+                        <p class="product-brand">Royal Oud</p>
+                        <p class="product-description">Opulent oriental scent with oud, saffron, and amber notes for special occasions.</p>
+                        <p class="product-price">$120.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#sultansGoldModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/17189d05-bd31-4e18-9482-9aae53131251.png" alt="Sporty black and red bottle of Endurance men's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Endurance</h3>
+                        <p class="product-brand">Active Scents</p>
+                        <p class="product-description">Energetic blend of citrus, mint, and cedarwood perfect for athletic men.</p>
+                        <p class="product-price">$65.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#enduranceModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f654994-8c5c-43f5-82de-e574a0b4aa6b.png" alt="Classic rectangular bottle of Gentleman's Reserve luxury cologne" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Gentleman's Reserve</h3>
+                        <p class="product-brand">Heritage Fragrances</p>
+                        <p class="product-description">Timeless scent with lavender, vanilla, and oakmoss for the refined gentleman.</p>
+                        <p class="product-price">$110.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#gentlemansReserveModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4537499-a5e0-48a9-b47d-3ce45de04ad4.png" alt="Dark green bottle of Wilderness men's adventurous fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Wilderness</h3>
+                        <p class="product-brand">Outdoor Scents</p>
+                        <p class="product-description">Rugged fragrance with pine, juniper, and smoke notes for outdoorsy types.</p>
+                        <p class="product-price">$78.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#wildernessModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+        <section id="section-title2">
+        <h2 class="section-heading underline">Female Fragrance</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e453e931-1945-4a8d-8a53-92770eb08f42.png" alt="Elegant crystal-cut bottle of Velvet Rose women's perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Velvet Rose</h3>
+                        <p class="product-brand">Bloom & Co.</p>
+                        <p class="product-description">Romantic floral bouquet with rose, peony, and amber for a feminine touch.</p>
+                        <p class="product-price">$92.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#velvetRoseModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/da68a5b3-c2a7-4b69-9ec8-af9e3b122582.png" alt="Delicate pink bottle of Sugar Blossom women's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Sugar Blossom</h3>
+                        <p class="product-brand">Sweet Scents</p>
+                        <p class="product-description">Playful fruity floral with notes of peach, jasmine, and caramelized sugar.</p>
+                        <p class="product-price">$85.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#sugarBlossomModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2a7cf8dc-be5e-4fb0-955d-62d2ac9fceb0.png" alt="Sleek glass bottle of Midnight Orchid luxury women's perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Midnight Orchid</h3>
+                        <p class="product-brand">Royal Elixirs</p>
+                        <p class="product-description">Mysterious evening scent featuring black orchid, vanilla, and patchouli.</p>
+                        <p class="product-price">$105.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#midnightOrchidModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad5dba68-47a0-46ab-8eeb-3899d172d117.png" alt="Champagne-colored bottle with gold accents for Sun Kissed women's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Sun Kissed</h3>
+                        <p class="product-brand">Solar Scents</p>
+                        <p class="product-description">Summer scent with coconut, citrus, and sea salt notes for beach vibes.</p>
+                        <p class="product-price">$88.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#sunKissedModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/647fd56c-4db6-4ca1-8e84-9199200bd209.png" alt="Vintage-inspired purple bottle of Lavender Dreams women's perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Lavender Dreams</h3>
+                        <p class="product-brand">Provence Fragrances</p>
+                        <p class="product-description">Soothing blend of lavender, chamomile, and white musk for relaxation.</p>
+                        <p class="product-price">$78.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#lavenderDreamsModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/daecae8c-ec3a-4e35-928e-8c8a30f3be58.png" alt="Heart-shaped red perfume bottle of Passion Fruit women's fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Passion Fruit</h3>
+                        <p class="product-brand">Tropical Essences</p>
+                        <p class="product-description">Exotic tropical fragrance with passionfruit, mango, and jasmine notes.</p>
+                        <p class="product-price">$72.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#passionFruitModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png" alt="Sophisticated crystal bottle of Silk & Cashmere luxury women's perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Silk & Cashmere</h3>
+                        <p class="product-brand">Luxury Textures</p>
+                        <p class="product-description">Luxurious scent with iris, orris butter, and musk for elegant occasions.</p>
+                        <p class="product-price">$115.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#silkCashmereModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fb3323a-4cf8-49fd-b738-2a46f9b658e8.png" alt="Modern minimalist white bottle of Pure Cotton women's fresh fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Pure Cotton</h3>
+                        <p class="product-brand">Clean Scents</p>
+                        <p class="product-description">Fresh laundry-inspired scent with cotton flower, white TEA, and musk.</p>
+                        <p class="product-price">$80.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#pureCottonModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </section>
+        <section id="section-title3">
+        <h2 class="section-heading underline">Unisex Fragrance</h2>
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 row-cols-xl-4 g-4">
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d69eb0a9-384b-4b42-b3d5-11b1478e420f.png" alt="Minimalist clear glass bottle of Zen Harmony unisex fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Zen Harmony</h3>
+                        <p class="product-brand">Balance Fragrances</p>
+                        <p class="product-description">Meditative blend of green tea, bamboo, and hinoki wood for mindfulness.</p>
+                        <p class="product-price">$90.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#zenHarmonyModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a21424d0-9e2e-4ffe-8f90-2a4a54624d59.png" alt="Abstract art-inspired bottle of Electric Sky unisex eau de parfum" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Electric Sky</h3>
+                        <p class="product-brand">Futuristic Scents</p>
+                        <p class="product-description">Modern fragrance with ozone, violet leaf, and metallic notes for urbanites.</p>
+                        <p class="product-price">$95.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#electricSkyModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://scentville.shop/cdn/shop/files/PhotoRoom-20231121_104059.png?v=1751038442&width=416" alt="Stone-textured bottle of Desert Wind unisex perfume" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Desert Wind</h3>
+                        <p class="product-brand">Arid Perfumes</p>
+                        <p class="product-description">Dry scent of sagebrush, juniper, and sunbaked earth evocative of deserts.</p>
+                        <p class="product-price">$85.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#desertWindModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8KKPcROEViHR7V6W2kqtJn5gDIEpp8rTXPw&s" alt="Art deco-inspired black and gold bottle of Noir Mystique unisex scent" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Noir Mystique</h3>
+                        <p class="product-brand">Mystery Scents</p>
+                        <p class="product-description">Enigmatic fragrance with smoked vanilla, dark chocolate, and incense.</p>
+                        <p class="product-price">$100.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#noirMystiqueModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72513fc8-f325-450c-9333-d744793faed9.png" alt="Geometric glass bottle of Citrus Reverie fresh unisex fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Citrus Reverie</h3>
+                        <p class="product-brand">Citrus Collective</p>
+                        <p class="product-description">Bright citrus blend with grapefruit, bergamot, and petitgrain zest.</p>
+                        <p class="product-price">$75.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#citrusReverieModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3293827-bab7-4ab4-84f3-b3b4db74a6ef.png" alt="Blue ombre bottle of Ocean Whisper unisex aquatic fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Ocean Whisper</h3>
+                        <p class="product-brand">Aqua Fragrances</p>
+                        <p class="product-description">Fresh marine fragrance with notes of seaweed,and driftwood for a coastal vibe.</p>
+                        <p class="product-price">$82.50</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#oceanWhisperModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png" alt="Matte black bottle of Urban Myth unisex fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Urban Myth</h3>
+                        <p class="product-brand">Metro Scents</p>
+                        <p class="product-description">Contemporary fragrance blending leather, tobacco, and citrus for urbanites.</p>
+                        <p class="product-price">$82.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#urbanMyth2Modal">View Details</button>
+                    </div>
+                </div>
+            </div>
+            <div class="col">
+                <div class="product-card">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png" alt="Organic-shaped bottle of Silk & Amber luxury unisex fragrance" class="product-image">
+                    <div class="product-info">
+                        <h3 class="product-name">Silk & Amber</h3>
+                        <p class="product-brand">Luxe Essences</p>
+                        <p class="product-description">Warm, luxurious scent with amber, iris, and musk for timeless elegance.</p>
+                        <p class="product-price">$115.00</p>
+                        <button class="btn btn-perfume" data-bs-toggle="modal" data-bs-target="#silkAmberModal">View Details</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </section>
+    <!-- Modals for Male Fragrances -->
+    <div class="modal fade" id="noirIntenseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Noir Intense</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d4cdfb3-2a14-4b73-a864-d4583eacf9e0.png" alt="Noir Intense" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8d4cdfb3-2a14-4b73-a864-d4583eacf9e0.png', 'Noir-Intense.png')">
+                                 <a class="nav-link" href="Modals/Noir Intense.jpg" download>Download</a>  
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Bold fragrance for men</li>
+                                <li>Top notes: Bergamot, Black Pepper</li>
+                                <li>Heart: Agarwood, Spice</li>
+                                <li>Base: Amber, Musk</li>
+                                <li>Perfect for evening wear</li>
+                                <li>Long-lasting scent</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $89.99</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Noir Intense', 89.99)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="aquaMarineModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Aqua Marine</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd7e8b23-2bf7-49f3-b979-e7aabe8dbe93.png" alt="Aqua Marine" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/dd7e8b23-2bf7-49f3-b979-e7aabe8dbe93.png', 'Aqua-Marine.png')">
+                                 <a class="nav-link" href="Modals/Aqua Marine.jpg" download>Download</a>  
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Fresh aquatic scent for men</li>
+                                <li>Top notes: Citrus, Marine</li>
+                                <li>Heart: Aquatic Florals</li>
+                                <li>Base: Driftwood, Musk</li>
+                                <li>Ideal for daytime wear</li>
+                                <li>Refreshing and vibrant</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $75.50</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Aqua Marine', 75.50)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="cedarwoodReserveModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Cedarwood Reserve</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1395aaa-ae73-493b-bb1d-020f11538f67.png" alt="Cedarwood Reserve" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a1395aaa-ae73-493b-bb1d-020f11538f67.png', 'Cedarwood-Reserve.png')">
+                                <a class="nav-link" href="Modals/Cedarwood Reserve.jpg" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Warm woody fragrance for men</li>
+                                <li>Top notes: Nutmeg, Spice</li>
+                                <li>Heart: Cedarwood, Sandalwood</li>
+                                <li>Base: Amber, Vetiver</li>
+                                <li>Sophisticated and elegant</li>
+                                <li>Perfect for formal occasions</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $95.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Cedarwood Reserve', 95.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="urbanMythModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Urban Myth</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png" alt="Urban Myth" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png', 'Urban-Myth.png')">
+                                <a class="nav-link" href="Modals/Urban Myth.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Contemporary fragrance for men</li>
+                                <li>Top notes: Citrus, Spice</li>
+                                <li>Heart: Leather, Tobacco</li>
+                                <li>Base: Amber, Musk</li>
+                                <li>Modern and urban vibe</li>
+                                <li>Ideal for daily wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $82.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Urban Myth', 82.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="sultansGoldModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sultan's Gold</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b39afadc-bb57-4a65-9ef8-068de8f5de24.png" alt="Sultan's Gold" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/b39afadc-bb57-4a65-9ef8-068de8f5de24.png', 'Sultans-Gold.png')">
+                                <a class="nav-link" href="Modals/Sultan's Gold.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Opulent oriental scent</li>
+                                <li>Top notes: Saffron, Spice</li>
+                                <li>Heart: Oud, Sandalwood</li>
+                                <li>Base: Amber, Rose</li>
+                                <li>Perfect for special occasions</li>
+                                <li>Luxurious and regal</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $120.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Sultan's Gold', 120.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="enduranceModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Endurance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/17189d05-bd31-4e18-9482-9aae53131251.png" alt="Endurance" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/17189d05-bd31-4e18-9482-9aae53131251.png', 'Endurance.png')">
+                                <a class="nav-link" href="Modals/Endurance.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Energetic fragrance for men</li>
+                                <li>Top notes: Citrus, Mint</li>
+                                <li>Heart: Cedarwood, Spice</li>
+                                <li>Base: Musk, Vetiver</li>
+                                <li>Ideal for athletic lifestyles</li>
+                                <li>Fresh and invigorating</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $65.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Endurance', 65.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="gentlemansReserveModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Gentleman's Reserve</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f654994-8c5c-43f5-82de-e574a0b4aa6b.png" alt="Gentleman's Reserve" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2f654994-8c5c-43f5-82de-e574a0b4aa6b.png', 'Gentlemans-Reserve.png')">
+                                <a class="nav-link" href="Modals/Gentelman's Reserve.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Timeless scent for men</li>
+                                <li>Top notes: Lavender, Citrus</li>
+                                <li>Heart: Vanilla, Spice</li>
+                                <li>Base: Oakmoss, Musk</li>
+                                <li>Refined and elegant</li>
+                                <li>Perfect for formal settings</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $110.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Gentleman\'s Reserve', 110.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="wildernessModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Wilderness</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4537499-a5e0-48a9-b47d-3ce45de04ad4.png" alt="Wilderness" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e4537499-a5e0-48a9-b47d-3ce45de04ad4.png', 'Wilderness.png')">
+                                <a class="nav-link" href="Modals/Wilderness.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Rugged fragrance for men</li>
+                                <li>Top notes: Pine, Juniper</li>
+                                <li>Heart: Smoke, Spice</li>
+                                <li>Base: Cedar, Musk</li>
+                                <li>Ideal for outdoor enthusiasts</li>
+                                <li>Earthy and adventurous</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $78.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Wilderness', 78.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for Female Fragrances -->
+    <div class="modal fade" id="velvetRoseModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Velvet Rose</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e453e931-1945-4a8d-8a53-92770eb08f42.png" alt="Velvet Rose" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/e453e931-1945-4a8d-8a53-92770eb08f42.png', 'Velvet-Rose.png')">
+                                <a class="nav-link" href="Modals/Velvet Rose.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Romantic floral bouquet for women</li>
+                                <li>Top notes: Rose, Peony</li>
+                                <li>Heart: Jasmine, Amber</li>
+                                <li>Base: Musk, Vanilla</li>
+                                <li>Feminine and elegant</li>
+                                <li>Perfect for romantic occasions</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $92.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Velvet Rose', 92.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="sugarBlossomModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sugar Blossom</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/da68a5b3-c2a7-4b69-9ec8-af9e3b122582.png" alt="Sugar Blossom" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/da68a5b3-c2a7-4b69-9ec8-af9e3b122582.png', 'Sugar-Blossom.png')">
+                                <a class="nav-link" href="Modals/Sugar Blossom.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Playful fruity floral for women</li>
+                                <li>Top notes: Peach, Citrus</li>
+                                <li>Heart: Jasmine, Rose</li>
+                                <li>Base: Caramelized Sugar</li>
+                                <li>Sweet and vibrant</li>
+                                <li>Ideal for daily wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $85.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Sugar Blossom', 85.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="midnightOrchidModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Midnight Orchid</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2a7cf8dc-be5e-4fb0-955d-62d2ac9fceb0.png" alt="Midnight Orchid" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2a7cf8dc-be5e-4fb0-955d-62d2ac9fceb0.png', 'Midnight-Orchid.png')">
+                                <a class="nav-link" href="Modals/Midnight Orchid.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Mysterious evening scent for women</li>
+                                <li>Top notes: Black Orchid</li>
+                                <li>Heart: Vanilla, Patchouli</li>
+                                <li>Base: Sandalwood</li>
+                                <li>Sophisticated and alluring</li>
+                                <li>Perfect for night events</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $105.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Midnight Orchid', 105.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="sunKissedModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Sun Kissed</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad5dba68-47a0-46ab-8eeb-3899d172d117.png" alt="Sun Kissed" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ad5dba68-47a0-46ab-8eeb-3899d172d117.png', 'Sun-Kissed.png')">
+                                <a class="nav-link" href="Modals/Sun Kissed.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Summer fragrance for women</li>
+                                <li>Top notes: Coconut, Citrus</li>
+                                <li>Heart: Sea Salt, Florals</li>
+                                <li>Base: Sandalwood, Musk</li>
+                                <li>Beach-inspired vibe</li>
+                                <li>Perfect for warm weather</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $88.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Sun Kissed', 88.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="lavenderDreamsModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Lavender Dreams</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/647fd56c-4db6-4ca1-8e84-9199200bd209.png" alt="Lavender Dreams" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/647fd56c-4db6-4ca1-8e84-9199200bd209.png', 'Lavender-Dreams.png')">
+                                <a class="nav-link" href="Modals/Lavender Dreams.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Soothing fragrance for women</li>
+                                <li>Top notes: Lavender, Chamomile</li>
+                                <li>Heart: White Tea</li>
+                                <li>Base: Sandalwood, White Musk</li>
+                                <li>Relaxing and calming</li>
+                                <li>Ideal for evening relaxation</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $78.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Lavender Dreams', 78.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="passionFruitModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Passion Fruit</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/daecae8c-ec3a-4e35-928e-8c8a30f3be58.png" alt="Passion Fruit" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/daecae8c-ec3a-4e35-928e-8c8a30f3be58.png', 'Passion-Fruit.png')">
+                                <a class="nav-link" href="Modals/Passion Fruit.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Exotic fragrance for women</li>
+                                <li>Top notes: Passionfruit, Mango</li>
+                                <li>Heart: Jasmine</li>
+                                <li>Base: Musk</li>
+                                <li>Vibrant and tropical</li>
+                                <li>Perfect for summer wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $72.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Passion Fruit', 72.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="silkCashmereModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Silk & Cashmere</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png" alt="Silk & Cashmere" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png', 'Silk-Cashmere.png')">
+                                <a class="nav-link" href="Modals/Silk & Cashmere.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Luxurious scent for women</li>
+                                <li>Top notes: Iris, Jasmine</li>
+                                <li>Heart: Orris Butter, Rose</li>
+                                <li>Base: Musk, Amber</li>
+                                <li>Elegant and sophisticated</li>
+                                <li>Perfect for formal occasions</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $115.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Silk & Cashmere', 115.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="pureCottonModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Pure Cotton</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fb3323a-4cf8-49fd-b738-2a46f9b658e8.png" alt="Pure Cotton" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1fb3323a-4cf8-49fd-b738-2a46f9b658e8.png', 'Pure-Cotton.png')">
+                                <a class="nav-link" href="Modals/Pure Cotton.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Fresh scent for women</li>
+                                <li>Top notes: Cotton Flower</li>
+                                <li>Heart: White Tea, Jasmine</li>
+                                <li>Base: Amber, Musk</li>
+                                <li>Clean and refreshing</li>
+                                <li>Ideal for daily wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $80.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Pure Cotton', 80.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for Unisex Fragrances -->
+    <div class="modal fade" id="zenHarmonyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Zen Harmony</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d69eb0a9-384b-4b42-b3d5-11b1478e420f.png" alt="Zen Harmony" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d69eb0a9-384b-4b42-b3d5-11b1478e420f.png', 'Zen-Harmony.png')">
+                                <a class="nav-link" href="Modals/Zen Harmony.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Meditative unisex fragrance</li>
+                                <li>Top notes: Green Tea, Bamboo</li>
+                                <li>Heart: Hinoki, Cedar</li>
+                                <li>Base: Musk, Sandalwood</li>
+                                <li>Calm and balanced</li>
+                                <li>Ideal for mindful daily wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $90.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Zen Harmony', 90.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="electricSkyModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Electric Sky</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a21424d0-9e2e-4ffe-8f90-2a4a54624d59.png" alt="Electric Sky" class="img-fluid modal-img">
+                            <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a21424d0-9e2e-4ffe-8f90-2a4a54624d59.png', 'Electric-Sky.png')">
+                                <a class="nav-link" href="Modals/Electric Sky.png" download>Download</a>
+                            </button>
+                        </div>
+                        <div class="col-md-6">
+                            <h6>Key Features:</h6>
+                            <ul>
+                                <li>Modern unisex fragrance</li>
+                                <li>Top notes: Ozone, Violet Leaf</li>
+                                <li>Heart: Lavender, Metal</li>
+                                <li>Base: Amber, Musk</li>
+                                <li>Urban and futuristic</li>
+                                <li>Ideal for daily wear</li>
+                            </ul>
+                            <p class="mt-3"><strong>Price:</strong> $95.00</p>
+                            <button class="btn btn-perfume" onclick="addToCart('Electric Sky', 95.00)">Add to Cart</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+   <!-- Modal for Desert Wind -->
+<div class="modal fade" id="desertWindModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Desert Wind</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://scentville.shop/cdn/shop/files/PhotoRoom-20231121_104059.png?v=1751038442&width=416" alt="Desert Wind" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://scentville.shop/cdn/shop/files/PhotoRoom-20231121_104059.png?v=1751038442&width=416', 'Desert-Wind.png')">
+                            <a class="nav-link" href="Modals/Desert Wind.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Unisex fragrance inspired by deserts</li>
+                            <li>Top notes: Sagebrush, Juniper</li>
+                            <li>Heart: Sunbaked Earth, Spice</li>
+                            <li>Base: Amber, Musk</li>
+                            <li>Dry and evocative scent</li>
+                            <li>Perfect for adventurous spirits</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $85.00</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Desert Wind', 85.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Noir Mystique -->
+<div class="modal fade" id="noirMystiqueModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Noir Mystique</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8KKPcROEViHR7V6W2kqtJn5gDIEpp8rTXPw&s" alt="Noir Mystique" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8KKPcROEViHR7V6W2kqtJn5gDIEpp8rTXPw&s', 'Noir-Mystique.png')">
+                            <a class="nav-link" href="Modals/Noir Mystique.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Enigmatic unisex fragrance</li>
+                            <li>Top notes: Smoked Vanilla</li>
+                            <li>Heart: Dark Chocolate, Incense</li>
+                            <li>Base: Amber, Patchouli</li>
+                            <li>Mysterious and alluring</li>
+                            <li>Ideal for evening wear</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $100.00</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Noir Mystique', 100.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Citrus Reverie -->
+<div class="modal fade" id="citrusReverieModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Citrus Reverie</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72513fc8-f325-450c-9333-d744793faed9.png" alt="Citrus Reverie" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/72513fc8-f325-450c-9333-d744793faed9.png', 'Citrus-Reverie.png')">
+                            <a class="nav-link" href="Modals/Citrus Reverie.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Bright unisex citrus fragrance</li>
+                            <li>Top notes: Grapefruit, Bergamot</li>
+                            <li>Heart: Petitgrain, Lemon Zest</li>
+                            <li>Base: Musk, Green Tea</li>
+                            <li>Fresh and uplifting</li>
+                            <li>Perfect for daytime wear</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $75.00</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Citrus Reverie', 75.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Ocean Whisper -->
+<div class="modal fade" id="oceanWhisperModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Ocean Whisper</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3293827-bab7-4ab4-84f3-b3b4db74a6ef.png" alt="Ocean Whisper" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/d3293827-bab7-4ab4-84f3-b3b4db74a6ef.png', 'Ocean-Whisper.png')">
+                            <a class="nav-link" href="Modals/Ocean Wishpere.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Fresh unisex marine fragrance</li>
+                            <li>Top notes: Sea Salt, Seaweed</li>
+                            <li>Heart: Marine Accord, Citrus</li>
+                            <li>Base: Driftwood, Musk</li>
+                            <li>Coastal and refreshing</li>
+                            <li>Ideal for summer wear</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $82.50</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Ocean Whisper', 82.50)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Urban Myth -->
+<div class="modal fade" id="urbanMyth2Modal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Urban Myth</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png" alt="Urban Myth" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/404971bb-9fe1-4577-9e15-a40239396193.png', 'Urban-Myth.png')">
+                            <a class="nav-link" href="Modals/Urban Myth.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Contemporary unisex fragrance</li>
+                            <li>Top notes: Citrus, Spice</li>
+                            <li>Heart: Leather, Tobacco</li>
+                            <li>Base: Amber, Musk</li>
+                            <li>Urban and modern vibe</li>
+                            <li>Ideal for daily wear</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $82.00</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Urban Myth', 82.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal for Silk & Amber -->
+<div class="modal fade" id="silkAmberModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Silk & Amber</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png" alt="Silk & Amber" class="img-fluid modal-img">
+                        <button class="btn download-btn w-100" onclick="downloadImage('https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bef8dbd7-04ba-435b-a4f6-6aa0edc1e940.png', 'Silk-Amber.png')">
+                            <a class="nav-link" href="Modals/Silk & Amber.png" download>Download</a>
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <h6>Key Features:</h6>
+                        <ul>
+                            <li>Luxurious unisex fragrance</li>
+                            <li>Top notes: Iris, Jasmine</li>
+                            <li>Heart: Amber, Rose</li>
+                            <li>Base: Musk, Sandalwood</li>
+                            <li>Warm and elegant</li>
+                            <li>Perfect for formal occasions</li>
+                        </ul>
+                        <p class="mt-3"><strong>Price:</strong> $115.00</p>
+                        <button class="btn btn-perfume" onclick="addToCart('Silk & Amber', 115.00)">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    <footer class="footer mt-5 pt-4 bg-dark text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-title">YOUR WEBSITE</h3>
+          <p>Luxury fragrances crafted with passion and precision. Elevate your essence with our exquisite perfumes.</p>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Our Categories</a></li>
+            <li><a href="index.html#arrivals">New Arrivals</a></li>
+            <li><a href="index.html#sellers">Best Sellers</a></li>
+            <li><a href="index.htmlabout.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h3 class="footer-title">Categories</h3>
+          <ul class="footer-links">
+                <li><a href="categories.html#section-title1">Male</a></li>
+                <li><a href="categories.html#section-title2">Female</a></li>
+                <li><a href="categories.html#section-title3">Unisex</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-title">Contact Us</h3>
+          <p><i class="bi bi-geo-alt"></i> 123 Fragrance Avenue</p>
+          <p><i class="bi bi-telephone"></i> +1 234 567 890</p>
+          <p><i class="bi bi-envelope"></i> support@perfumes.com</p>
+          <div class="mt-3">
+            <h5>Newsletter</h5>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Your Email">
+              <button class="btn btn-main" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center border-top pt-3">
+        <p>&copy; 2025 YOUR WEBSITE. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Existing JavaScript for button animations and newsletter
+    document.querySelectorAll('.btn-main').forEach(button => {
+      button.addEventListener('click', function() {
+        if(this.textContent === 'Add to Cart') {
+          this.textContent = 'Added!';
+          this.style.backgroundColor = '#28a745';
+          setTimeout(() => {
+            this.textContent = 'Add to Cart';
+            this.style.backgroundColor = '#e94560';
+          }, 2000);
+        }
+      });
+    });
+    document.querySelector('.footer .btn-main').addEventListener('click', function() {
+      const emailInput = document.querySelector('.footer input');
+      if(emailInput.value.includes('@')) {
+        alert('Thank you for subscribing to our newsletter!');
+        emailInput.value = '';
+      } else {
+        alert('Please enter a valid email address');
+      }
+    });
+    // New JavaScript for Add to Cart functionality in modals
+    let cartItems = [];
+    let cartTotal = 0;
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const product = this.getAttribute('data-product');
+        const price = parseFloat(this.getAttribute('data-price'));
+        const existingItem = cartItems.find(item => item.product === product);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cartItems.push({ product, price, quantity: 1 });
+        }
+        cartTotal += price;
+        updateCart();
+      });
+    });
+    function updateCart() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartTotalElement = document.getElementById('cart-total');
+      cartItemsContainer.innerHTML = '';
+      cartItems.forEach(item => {
+        const cartItemDiv = document.createElement('div');
+        cartItemDiv.classList.add('cart-item', 'mb-3');
+        cartItemDiv.innerHTML = `
+          <h6>${item.product}</h6>
+          <p>Quantity: ${item.quantity}</p>
+          <p>Price: $${(item.price * item.quantity).toFixed(2)}</p>
+        `;
+        cartItemsContainer.appendChild(cartItemDiv);
+      });
+      cartTotalElement.textContent = cartTotal.toFixed(2);
+    }
+    function downloadImage(url, filename) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>

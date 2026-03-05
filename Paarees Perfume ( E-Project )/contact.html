@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Us | YOUR WEBSITE</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+ <style>
+  body{
+    font-style: italic;
+    font-family: 'Poppins', sans-serif;
+}
+  .navbar-custom {
+      background-color: #141414;
+    }
+    .navbar-brand {
+      color: #f0c14b; 
+      font-weight: bold;
+      font-size: 1.6rem;
+    }
+    .navbar-brand:hover {
+      color: #ffd700;
+    }
+    .navbar-nav .nav-link {
+      color: #ffffff;
+      margin: 0 10px;
+    }
+    .navbar-nav .nav-link:hover,
+    .dropdown-item:hover {
+      color: #f0c14b;
+    }
+    .nav-link{
+        position: relative;
+        color: #ffd700;
+        text-decoration: none;
+    }
+
+    .nav-link::before{
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 50%;
+        width: 0;
+        height: 2px;
+            background-color: var(--primary-btn-color);
+        transition: 0.3S;
+    }
+    .nav-link:hover::before{
+        width: 100%;
+        left: 0;
+    }
+ .underline {
+    position: relative;
+            color: var(--primary-btn-color);
+    text-decoration: none;
+}
+
+.underline::before {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 4px;
+            background-color: var(--primary-btn-color);
+    transition: width 0.3s ease;
+}
+
+.underline:hover::before {
+    width: 16%; /* or whatever width you want */
+}
+
+    .dropdown-menu {
+      background-color: #1f1f1f;
+    }
+    .dropdown-item {
+      color: #fff;
+    }
+    .dropdown-item:hover {
+      background-color: #2c2c2c;
+    }
+    #selected-count {
+      color: white;
+      background-color: #f0c14b;
+      padding: 06px 14px;
+      transition: 0.3s ease;
+      border-radius: 05px;
+    }
+    #selected-count:hover{
+      background-color: #f0c14b;
+      border-color: #f0c14b;  
+    }
+    @media (max-width: 991px) {
+      .navbar-collapse {
+        background-color: #141414;
+        padding: 10px;
+      }
+      .cart-btn {
+        margin-top: 10px;
+      }
+    }
+    .carousel-item {
+            height: 100vh; 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .carousel-item .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5); 
+            z-index: 1;
+        }
+        .carousel-caption {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            z-index: 2;
+            text-align: center;
+        }
+        .carousel-caption h1 {
+            font-size: 3rem;
+            font-weight: bold;
+        }
+        .carousel-caption p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+        #section-title1{
+            text-align: center;
+        }
+        #section-title2{
+            text-align: center;
+        }
+        #section-title3{
+            text-align: center;
+        }
+        #down{
+            color: #f0c14b;
+            font-size: 60px;
+            text-align: center;
+            margin-top: -60px;
+        }
+        .btn-read-more {
+            background-color: #d4af37; 
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            border-radius: 5px;
+        }
+        .btn-read-more:hover {
+            background-color: #b5942a; 
+        }
+        .btn-main {
+        background-color: #f0c14b;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        border: none;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+    .btn-main:hover {
+        background-color: #ddb347;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(233, 69, 96, 0.4);
+    }
+    .section-title {
+        text-align: center;
+        margin: 60px 0 40px;
+        color: var(--light-text);
+        position: relative;
+    }
+    .section-title:after {
+        content: '';
+        display: block;
+        width: 80px;
+        height: 3px;
+        background-color: var(--text-color);
+        margin: 15px auto 0;
+    } 
+    .product-card {
+        background-color: var(--secondary-color);
+        border-radius: 10px;
+        overflow: hidden;
+        margin-bottom: 30px;
+        transition: all 0.3s ease;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        border: 1px solid rgba(255,255,255,0.1);
+    }
+    .product-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    }
+    .product-img {
+        height: 250px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: var(--primary-color);
+    }
+    .product-img img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+    }
+    .product-body {
+        padding: 20px;
+    }
+    .product-title {
+        font-size: 1.2rem;
+        font-weight: 600;
+        margin-bottom: 10px;
+        color: var(--light-text);
+    }
+    .product-brand {
+        font-size: 0.9rem;
+        color: var(--text-color);
+        margin-bottom: 15px;
+    }
+    .product-price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--light-text);
+    }
+    .footer {
+        background-color: #000;
+        color: #fff;
+        padding: 60px 0 0;
+        margin-top: 65px;
+        height: 400px;
+    }
+    .footer-title {
+        color:#f0c14b;
+        font-size: 1.3rem;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+    .footer-links {
+        list-style: none;
+        padding: 0;
+    }
+    .footer-links li {
+        margin-bottom: 10px;
+    }
+    .footer-links a {
+        color: var(--light-text);
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+    .footer-links a:hover {
+        color:#ffd700;
+        padding-left: 5px;
+    }
+    .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 15px;
+    }
+    .social-icons a {
+        color: var(--light-text);
+        font-size: 1.2rem;
+        transition: all 0.3s ease;
+    }
+    .social-icons a:hover {
+        color: var(--text-color);
+        transform: translateY(-3px);
+    }
+    .copyright {
+        text-align: center;
+        padding: 20px 0;
+        margin-top: 30px;
+        border-top: 1px solid rgba(255,255,255,0.1);
+        color: var(--light-text);
+    }
+    @media (max-width: 768px) {
+        .hero-title {
+            font-size: 2.5rem;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+        }
+        .navbar-brand {
+            font-size: 1.5rem;
+        }
+    }
+     body {
+      background-color: #f5f5f5;
+    }
+    .nav-icons-fa{
+      background-color: non;
+      border-radius: 5px;
+    }
+    .contact-left {
+      background-color: #1c1c1c;
+      color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+    }
+    .contact-left h2 {
+      color: #f0c14b;
+      margin-bottom: 20px;
+    }
+    .form-control:focus {
+      border-color: #f0c14b;
+      box-shadow: 0 0 0 0.2rem rgba(240, 193, 75, 0.25);
+    }
+    .btn-custom {
+      background-color: #f0c14b;
+      color: black;
+      border: none;
+    }
+    .btn-custom:hover {
+      background-color: #e0b847;
+    }
+    .sidebar-right {
+      background-color: #fff;
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .sidebar-right h4 {
+      color: #1c1c1c;
+      font-weight: bold;
+    }
+    .sidebar-right p {
+      font-size: 15px;
+      color: #555;
+    }
+    @media (max-width: 767.98px) {
+      .contact-left, .sidebar-right {
+        margin-bottom: 20px;
+      }
+    }
+    :root {
+            --gold: #ffd700;
+            --white: #ffffff;
+            --black: #333333;
+            --shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 10px;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .section-title {
+            font-size: 2rem;
+            margin: 40px 0 20px;
+            text-align: center;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+        .products-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        .product-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+        .product-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .product-info {
+            padding: 20px;
+        }
+        .product-name {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+        }
+        .product-brand {
+            color: #666;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+        }
+        .product-description {
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .product-price {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .add-to-cart {
+            background-color: var(--gold);
+            color: var(--black);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: background-color 0.3s ease;
+        }
+        .add-to-cart:hover {
+            background-color: #e6c300;
+        }
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+      /* products css */
+         :root {
+            --primary-btn-color: #f0c14b;
+            --primary-btn-hover: #ddb347;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .brand-section {
+            margin-bottom: 60px;
+            padding: 20px 0;
+        }
+        .section-heading {
+            text-align: center;
+            margin: 50px 0 40px;
+            font-weight: 600;
+            color: #333;
+            position: relative;
+            padding-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+      
+        .perfume-card {
+            margin-bottom: 30px;
+            border: none;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            background: white;
+        }
+        .perfume-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        .card-img-container {
+            height: 280px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+        .card-img-top {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .perfume-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+        .card-body {
+            padding: 20px;
+            text-align: center;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            min-height: 40px;
+        }
+        .price {
+            font-weight: 700;
+            color: #222;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        .btn-perfume {
+            background-color: var(--primary-btn-color);
+            border: none;
+            color: #111;
+            font-weight: 500;
+            width: 100%;
+            padding: 10px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+            transition: all 0.3s ease;
+        }
+        .btn-perfume:hover {
+            background-color: var(--primary-btn-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        @media (max-width: 767.98px) {
+            .section-heading {
+                margin: 30px 0 25px;
+                font-size: 1.5rem;
+            }
+            
+            .card-img-container {
+                height: 220px;
+            }
+        }
+    /* brands css */
+    :root {
+            --button-color: #f0c14b;
+        }
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        .brand-section {
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+        }
+        .brand-heading {
+            font-size: 2.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            color: #333;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 0.5rem;
+        }
+        .perfume-card {
+            margin-bottom: 2rem;
+            border: none;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        .perfume-card:hover {
+            transform: translateY(-5px);
+        }
+        .card-img-top {
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid #eee;
+        }
+        .card-body {
+            padding: 1.5rem;
+        }
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .card-text {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+        .btn-perfume {
+            background-color: var(--button-color);
+            border: none;
+            color: #111;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.25rem;
+            transition: all 0.3s ease;
+        }
+        .btn-perfume:hover {
+            background-color: #ddb347;
+            transform: translateY(-2px);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        @media (max-width: 768px) {
+            .brand-heading {
+                font-size: 2rem;
+            }
+            .card-img-top {
+                height: 200px;
+            }
+        }
+        @media (max-width: 576px) {
+            .brand-heading {
+                font-size: 1.75rem;
+            }
+            .card-img-top {
+                height: 180px;
+            }
+        }
+        /* video cards */
+        .video-card-container {
+            padding: 60px 0;
+        }
+        .video-card {
+            border: none;
+            border-radius: 30px;
+            overflow: hidden;
+            position: relative;
+            padding-top: 100%; 
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin: 15px;
+            background: #000;
+        }
+        .video-card:hover {
+            transform: scale(1.05) rotate(-1deg);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+            z-index: 10;
+        }
+        .video-card video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+        .video-card:hover video {
+            transform: scale(1.03);
+        }
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(0.5deg);
+            }
+        }
+        .video-card {
+            animation: float 6s ease-in-out infinite;
+        }
+        .video-card:nth-child(1) {
+            animation-delay: 0s;
+        }
+        .video-card:nth-child(2) {
+            animation-delay: 1s;
+        }
+        .video-card:nth-child(3) {
+            animation-delay: 2s;
+        }
+        .video-card:nth-child(4) {
+            animation-delay: 3s;
+        }
+
+        /* MODAL */
+
+          .modal-img {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        .modal-body p {
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+        .download-btn {
+            background-color: #007bff;
+            color: white;
+            margin-top: 10px;
+        }
+        .download-btn:hover {
+            background-color: #0056b3;
+        }
+ </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark navbar-custom sticky-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">[YOUR WEBSITE]</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse justify-content-center" id="mainNavbar">
+        <ul class="navbar-nav">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact Us</a></li>
+          <li class="nav-item"><a class="nav-link" href="categories.html">Products</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Brands</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="brands.html#brand-section1">Dior</a></li>
+              <li><a class="dropdown-item" href="brands.html#brand-section2">Gucci</a></li>
+              <li><a class="dropdown-item" href="brands.html#brand-section3">Tom Ford</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Categories</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="categories.html#section-title1">Male</a></li>
+              <li><a class="dropdown-item" href="categories.html#section-title2">Female</a></li>
+              <li><a class="dropdown-item" href="categories.html#section-title3">Unisex</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="PRICE LIST[1] 2.docx" download>Download Price List</a>
+          </li>
+        </ul>
+      </div>
+      <div class="nav-icons-fa">
+        <button type="button" class="btn" id="cart-btn" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas" aria-controls="cartOffcanvas">
+          <span class="material-symbols-outlined"></span>
+          <span id="selected-count">Cart</span>
+        </button>          
+      </div>
+    </div>
+</nav>
+  <div
+    class="modal fade"
+    id="buyNowModal"
+    tabindex="-1"
+    aria-labelledby="buyNowModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="buyNowModalLabel">
+            Enter Your Details
+          </h5>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close"
+          ></button>
+        </div>
+        <div class="modal-body">
+          <form id="buyNowForm">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input type="text" class="form-control" id="name" required />
+              <div class="invalid-feedback">
+                Please enter a valid name (letters only).
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" required />
+              <div class="invalid-feedback">
+                Please enter a valid email address.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="whatsapp" class="form-label">WhatsApp Number</label>
+              <input type="tel" class="form-control" id="whatsapp" required />
+            </div>
+            <div class="mb-3">
+              <label for="address" class="form-label">Address</label>
+              <textarea
+                class="form-control"
+                id="address"
+                rows="3"
+                required
+              ></textarea>
+              <div class="invalid-feedback">
+                Please provide a valid address.
+              </div>
+            </div>
+            <div class="mb-3">
+              <label for="payment" class="form-label">Payment Method</label>
+              <input
+                type="text"
+                class="form-control"
+                id="payment"
+                value="Cash on Delivery"
+                readonly/>
+            </div>
+            <button type="submit" class="btn btn-success">Submit</button>
+          </form>
+          <div id="thankYouMessage" style="display: none">
+            <p>Thank you for your purchase!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas" aria-labelledby="cartOffcanvasLabel">
+  <div class="offcanvas-header">
+    <h5 id="cartOffcanvasLabel">Your Cart</h5>
+    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+  </div>
+  <div class="offcanvas-body">
+    <div class="cart-item mb-3">
+      <h6>Product 1</h6>
+      <p>Quantity: 2</p>
+      <p>Price: $20</p>
+    </div>
+    <div class="cart-item mb-3">
+      <h6>Product 2</h6>
+      <p>Quantity: 1</p>
+      <p>Price: $15</p>
+    </div>
+    <div class="cart-item mb-3">
+      <h6>Product 3</h6>
+      <p>Quantity: 3</p>
+      <p>Price: $45</p>
+    </div>    
+    <div class="cart-total mt-4">
+      <h5>Total: $80</h5>
+    </div> 
+    <button class="btn btn-primary mt-3" data-bs-toggle="modal"
+    data-bs-target="#buyNowModal">Checkout</button>
+  </div>
+</div>
+  <div class="container my-5">
+    <div class="row g-4">
+      <div class="col-md-7">
+        <div>
+          <h2>Contact Us</h2>
+          <form id="contactForm">
+            <div class="mb-3">
+              <label for="name" class="form-label">Your Name</label>
+              <input type="text" class="form-control" id="name" placeholder="John Doe" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email Address</label>
+              <input type="email" class="form-control" id="email" placeholder="example@mail.com" required>
+            </div>
+            <div class="mb-3">
+              <label for="subject" class="form-label">Subject</label>
+              <input type="text" class="form-control" id="subject" placeholder="Subject here" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message</label>
+              <textarea class="form-control" id="message" rows="4" placeholder="Write your message..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-dark px-4">Send Message</button>
+          </form>
+        </div>
+      </div>
+      <div class="col-md-5">
+        <div>
+          <h4>Get in Touch</h4>
+          <p><strong>Email:</strong> support@perfumes.com</p>
+          <p><strong>Phone:</strong> +92 300 1234567</p>
+          <p><strong>Address:</strong> Karachi, Pakistan</p>
+          <hr>
+          <h4>Follow Us</h4>
+          <p>
+            <a href="#" class="text-decoration-none me-2">Facebook</a> |
+            <a href="#" class="text-decoration-none mx-2">Instagram</a> |
+            <a href="#" class="text-decoration-none ms-2">YouTube</a>
+          </p>
+          <hr>
+          <h4>Our Location</h4>
+          <div class="ratio ratio-16x9">
+            <iframe
+              src="https://mapcarta.com/N5156794592"
+              style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer mt-5 pt-4 bg-dark text-white">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-title">YOUR WEBSITE</h3>
+          <p>Luxury fragrances crafted with passion and precision. Elevate your essence with our exquisite perfumes.</p>
+          <div class="social-icons">
+            <a href="#"><i class="bi bi-facebook"></i></a>
+            <a href="#"><i class="bi bi-instagram"></i></a>
+            <a href="#"><i class="bi bi-twitter"></i></a>
+            <a href="#"><i class="bi bi-pinterest"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h3 class="footer-title">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#categories">Our Categories</a></li>
+            <li><a href="index.html#arrivals">New Arrivals</a></li>
+            <li><a href="index.html#sellers">Best Sellers</a></li>
+            <li><a href="index.htmlabout.html">About Us</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6 mb-4">
+          <h3 class="footer-title">Categories</h3>
+          <ul class="footer-links">
+                <li><a href="categories.html#section-title1">Male</a></li>
+                <li><a href="categories.html#section-title2">Female</a></li>
+                <li><a href="categories.html#section-title3">Unisex</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6 mb-4">
+          <h3 class="footer-title">Contact Us</h3>
+          <p><i class="bi bi-geo-alt"></i> 123 Fragrance Avenue</p>
+          <p><i class="bi bi-telephone"></i> +1 234 567 890</p>
+          <p><i class="bi bi-envelope"></i> info@paarees.com</p>
+          <div class="mt-3">
+            <h5>Newsletter</h5>
+            <div class="input-group mb-3">
+              <input type="text" class="form-control" placeholder="Your Email">
+              <button class="btn btn-main" type="button">Subscribe</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center border-top pt-3">
+        <p>&copy; 2025 YOUR WEBSITE. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // Existing JavaScript for button animations and newsletter
+    document.querySelectorAll('.btn-main').forEach(button => {
+      button.addEventListener('click', function() {
+        if(this.textContent === 'Add to Cart') {
+          this.textContent = 'Added!';
+          this.style.backgroundColor = '#28a745';
+          setTimeout(() => {
+            this.textContent = 'Add to Cart';
+            this.style.backgroundColor = '#e94560';
+          }, 2000);
+        }
+      });
+    });
+    document.querySelector('.footer .btn-main').addEventListener('click', function() {
+      const emailInput = document.querySelector('.footer input');
+      if(emailInput.value.includes('@')) {
+        alert('Thank you for subscribing to our newsletter!');
+        emailInput.value = '';
+      } else {
+        alert('Please enter a valid email address');
+      }
+    });
+    // New JavaScript for Add to Cart functionality in modals
+    let cartItems = [];
+    let cartTotal = 0;
+    document.querySelectorAll('.add-to-cart-btn').forEach(button => {
+      button.addEventListener('click', function() {
+        const product = this.getAttribute('data-product');
+        const price = parseFloat(this.getAttribute('data-price'));
+        const existingItem = cartItems.find(item => item.product === product);
+        if (existingItem) {
+          existingItem.quantity += 1;
+        } else {
+          cartItems.push({ product, price, quantity: 1 });
+        }
+        cartTotal += price;
+        updateCart();
+      });
+    });
+    function updateCart() {
+      const cartItemsContainer = document.getElementById('cart-items');
+      const cartTotalElement = document.getElementById('cart-total');
+      cartItemsContainer.innerHTML = '';
+      cartItems.forEach(item => {
+        const cartItemDiv = document.createElement('div');
+        cartItemDiv.classList.add('cart-item', 'mb-3');
+        cartItemDiv.innerHTML = `
+          <h6>${item.product}</h6>
+          <p>Quantity: ${item.quantity}</p>
+          <p>Price: $${(item.price * item.quantity).toFixed(2)}</p>
+        `;
+        cartItemsContainer.appendChild(cartItemDiv);
+      });
+      cartTotalElement.textContent = cartTotal.toFixed(2);
+    }
+    function downloadImage(url, filename) {
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+  </script>
+</body>
+</html>
